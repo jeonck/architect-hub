@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architect Hub - Database Performance Insights</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Architect Hub</h1>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Articles</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="category-navigation">
+                <h2>Browse by Category</h2>
+                <div class="category-filters">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="database">Database</button>
+                    <button class="category-btn" data-category="performance">Performance</button>
+                    <button class="category-btn" data-category="scalability">Scalability</button>
+                    <button class="category-btn" data-category="security">Security</button>
+                    <button class="category-btn" data-category="architecture">Architecture</button>
+                </div>
+            </section>
+
+            <section class="articles-grid">
+                <article class="article-card" data-category="database performance">
+                    <h3>Stop Using UUIDs in Your Database</h3>
+                    <p>How UUIDs Can Destroy SQL Database Performance</p>
+                    <div class="card-meta">
+                        <span class="read-time">3 min read</span>
+                        <span class="publish-date">Jun 26, 2025</span>
+                    </div>
+                    <div class="card-content">
+                        <h4>Core Problems with UUIDs in Databases</h4>
+                        
+                        <h5>Problem 1: Insert Performance Degradation</h5>
+                        <p>UUIDs have inherent randomness which makes indexing inefficient. When inserting records, database B+ trees must constantly rebalance, leading to dramatically slower insert performance at scale.</p>
+                        
+                        <h5>Problem 2: Excessive Storage Requirements</h5>
+                        <p>UUIDs consume 128 bits per value compared to 32 bits for integers (4x more). When stored in human-readable form, they can consume up to 20x more space per row.</p>
+                        
+                        <h4>Solutions & Alternatives</h4>
+                        <ul>
+                            <li><strong>Use auto-incrementing integers</strong> for primary keys when possible</li>
+                            <li><strong>Consider UUIDv7</strong> instead of UUIDv4 - it has inherent ordering for better indexing</li>
+                            <li><strong>Implement hybrid approach</strong> - use integers for primary keys, UUIDs for external identifiers</li>
+                            <li><strong>Optimize storage</strong> - store UUIDs in binary format rather than strings</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="read-more">Read Article</a>
+                </article>
+
+                <article class="article-card" data-category="database scalability">
+                    <h3>Database Indexing Best Practices</h3>
+                    <p>Essential techniques for optimizing database performance at scale</p>
+                    <div class="card-meta">
+                        <span class="read-time">5 min read</span>
+                        <span class="publish-date">Jun 20, 2025</span>
+                    </div>
+                    <div class="card-content">
+                        <p>This article covers essential indexing techniques that can significantly improve your database query performance. Learn about different types of indexes, when to use them, and common pitfalls to avoid.</p>
+                        <ul>
+                            <li>B-tree indexes for equality and range queries</li>
+                            <li>Hash indexes for exact matches</li>
+                            <li>Composite indexes for multi-column queries</li>
+                            <li>Partial indexes for filtered data</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="read-more">Read Article</a>
+                </article>
+
+                <article class="article-card" data-category="performance scalability">
+                    <h3>Caching Strategies for High-Traffic Applications</h3>
+                    <p>Implementing efficient caching to handle millions of requests</p>
+                    <div class="card-meta">
+                        <span class="read-time">7 min read</span>
+                        <span class="publish-date">Jun 15, 2025</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Effective caching strategies can dramatically improve application performance. This article explores different caching layers and techniques to handle high traffic loads.</p>
+                        <ul>
+                            <li>Client-side caching with browser storage</li>
+                            <li>CDN caching for static assets</li>
+                            <li>Application-level caching with Redis/Memcached</li>
+                            <li>Database query caching</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="read-more">Read Article</a>
+                </article>
+
+                <article class="article-card" data-category="architecture security">
+                    <h3>Microservices Security Patterns</h3>
+                    <p>Protecting distributed systems with proper authentication and authorization</p>
+                    <div class="card-meta">
+                        <span class="read-time">6 min read</span>
+                        <span class="publish-date">Jun 10, 2025</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Security in microservices requires a comprehensive approach. This article covers essential patterns and techniques to protect your distributed systems.</p>
+                        <ul>
+                            <li>API Gateway security and rate limiting</li>
+                            <li>Service mesh security with mTLS</li>
+                            <li>Centralized authentication and authorization</li>
+                            <li>Secrets management strategies</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="read-more">Read Article</a>
+                </article>
+
+                <article class="article-card" data-category="database architecture">
+                    <h3>Choosing Between SQL and NoSQL</h3>
+                    <p>Framework for selecting the right database for your application</p>
+                    <div class="card-meta">
+                        <span class="read-time">8 min read</span>
+                        <span class="publish-date">Jun 5, 2025</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Choosing the right database technology is crucial for application success. This article provides a framework to help you decide between SQL and NoSQL options.</p>
+                        <ul>
+                            <li>ACID vs BASE trade-offs</li>
+                            <li>When to use relational vs document databases</li>
+                            <li>Consistency models and their implications</li>
+                            <li>Scalability patterns for each approach</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="read-more">Read Article</a>
+                </article>
+
+                <article class="article-card" data-category="scalability performance">
+                    <h3>Load Balancing Techniques</h3>
+                    <p>Distributing traffic efficiently across multiple servers</p>
+                    <div class="card-meta">
+                        <span class="read-time">4 min read</span>
+                        <span class="publish-date">May 28, 2025</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Load balancing is essential for building scalable applications. This article covers various techniques and algorithms for distributing traffic efficiently.</p>
+                        <ul>
+                            <li>Round-robin vs weighted algorithms</li>
+                            <li>Layer 4 vs Layer 7 load balancing</li>
+                            <li>Health checks and failover strategies</li>
+                            <li>Global load balancing for multi-region deployments</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="read-more">Read Article</a>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Architect Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
